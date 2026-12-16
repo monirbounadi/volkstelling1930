@@ -84,9 +84,11 @@ scale_bar <- function(b, x, y, km, size, h = .013, gap = .022) {
 }
 names_on_map <- function(d, size) { p <- project(d$x, d$y); annotate("text", x = p[, 1], y = p[, 2], label = d$t, family = font, fontface = "bold", size = size, colour = label_ink, lineheight = .9) }
 cities <- function(d, size, gap) {
-  a <- project(d$x, d$y); b <- project(d$lx, d$ly); d$x <- a[, 1]; d$y <- a[, 2]; d$lx <- b[, 1]; d$ly <- b[, 2]; line <- d[d$line == 1, ]; line$yend <- line$ly + ifelse(line$ly > line$y, -gap, gap)
-  list(geom_segment(data = line, aes(x = x, y = y, xend = lx, yend = yend), colour = "white", linewidth = 1.1),
-       geom_segment(data = line, aes(x = x, y = y, xend = lx, yend = yend), colour = ink, linewidth = .35),
+  a <- project(d$x, d$y); b <- project(d$lx, d$ly); d$x <- a[, 1]; d$y <- a[, 2]; d$lx <- b[, 1]; d$ly <- b[, 2]; line <- d[d$line == 1, ]
+  side <- line$h == 0                                          # label to the right of its line, not above or below it
+  line$xend <- line$lx - ifelse(side, gap * .6, 0); line$yend <- line$ly + ifelse(side, 0, ifelse(line$ly > line$y, -gap, gap))
+  list(geom_segment(data = line, aes(x = x, y = y, xend = xend, yend = yend), colour = "white", linewidth = 1.1),
+       geom_segment(data = line, aes(x = x, y = y, xend = xend, yend = yend), colour = ink, linewidth = .35),
        geom_point(data = d, aes(x, y), shape = 21, size = 2, stroke = .6, fill = "white", colour = ink),
        geom_text(data = d, aes(lx, ly, label = t, hjust = h), family = font, fontface = "bold", size = size, colour = ink))
 }
@@ -132,7 +134,7 @@ Bandoeng 107.61 -6.92 107.45 -8.22 0.5 1
 Semarang 110.42 -6.98 110.02 -6.50 0.5 1
 Jogjakarta 110.37 -7.80 109.85 -8.48 0.5 1
 Soerakarta 110.82 -7.57 111.35 -8.66 0.5 1
-Soerabaja 112.74 -7.25 113.02 -7.46 0 0")
+Soerabaja 112.74 -7.25 113.1 -7.47 0 1")
 main <- archipelago(A, rim = .28, border = .09, dot = 2) +
   annotate("rect", xmin = J[1], ymin = J[2], xmax = J[3], ymax = J[4], fill = NA, colour = ink, linewidth = .4) +
   names_on_map(islands, 3.15) + scale_bar(A, 94.33, -10.9, 500, 3.3) + dot_key(A, 130.3, -10.75, 3.3, 2)
@@ -164,7 +166,7 @@ java_east <- java_panel(P[[4]], .14, .42) + cities(table_of("t x y lx ly h line
 Semarang 110.42 -6.98 110.21 -6.5 0.5 1
 Jogjakarta 110.37 -7.80 110.28 -8.42 0.5 1
 Soerakarta 110.82 -7.57 111.35 -8.66 0.5 1
-Soerabaja 112.74 -7.25 113.0 -7.43 0 0"), 3.4, (P[[4]][3] - P[[4]][1]) * .012) + scale_bar(P[[4]], 112.45, -8.78, 100, 3.2, gap = .038)
+Soerabaja 112.74 -7.25 113.08 -7.45 0 1"), 3.4, (P[[4]][3] - P[[4]][1]) * .012) + scale_bar(P[[4]], 112.45, -8.78, 100, 3.2, gap = .038)
 w <- 4.2; m <- .13; inner <- w - 2 * m; h <- vapply(P, height, 0, width = inner); head <- 1.36; gap <- .42; H <- head + sum(h) + 4 * gap + .3
 items <- list(list(words(title, 5.5, face = "bold"), m, H - .42, w, H - .1), list(words(subtitle, 3.45, mute), m, H - .66, w, H - .44),
   list(legend_bar(3.5, 3.2, 1.75, -.62), m, H - 1.42, w - m, H - .74))
