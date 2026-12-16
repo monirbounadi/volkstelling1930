@@ -21,6 +21,8 @@ layer; see [Version history](#version-history).
   </picture>
 </p>
 
+<p align="center"><em>Boundaries traced from the</em> Grote Atlas van Nederlands Oost-Indië<em>; population and land area from the</em> Volkstelling 1930<em>.</em></p>
+
 ## Citation
 
 If you use this data, please cite:
