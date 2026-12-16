@@ -199,9 +199,10 @@ December 16, 2026.
 - Added land area, density, and town population for all 691 units; the 1920
   population for 599 units; farmland for Java and Madura; and a town file.
 - Corrected boundary labels. In version 1.0, West-Koetai and Oost-Koetai were
-  swapped, and parts of Poelaulaoet, Banggai, and Poso carried the label of
-  another unit. Anyone who joined version 1.0 to the boundary layer should
-  update these units, along with Marabahan and Loewoek. No geometry changed.
+  swapped, as were the two districts named Tjiawi on Java, and parts of
+  Poelaulaoet, Banggai, and Poso carried the label of another unit. Anyone who
+  joined version 1.0 to the boundary layer should update these units, along with
+  Marabahan and Loewoek. No geometry changed.
 - Corrected three population cells (Lamongan, Teloekbetoeng, Palembang).
 - Corrected `adm2` and `division` in Bengkoelen, the Lampongsche Districten,
   and Djambi, which had no divisions but carried labels from other residencies.

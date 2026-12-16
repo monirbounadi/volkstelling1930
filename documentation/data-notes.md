@@ -83,7 +83,7 @@ the same population in print. `density_per_km2` counts all inhabitants, not only
 the Native category. The map divides `nativetotal` by `area_km2`.
 
 Use the printed area rather than the area of the polygons. The two agree within
-10 percent for 444 units and within 25 percent for 626. They differ by a
+10 percent for 446 units and within 25 percent for 628. They differ by a
 factor of more than 1.5 for 16 units, mostly small islands and towns whose outlines were traced from
 small-scale maps: Banda, Ternate, Singkawang, Soppeng, Kottagede Solo, Sigli,
 Imogiri, Soerakarta, Pelaihari, Madjalengka, Kota Jogjakarta, Weltevreden,
@@ -153,7 +153,7 @@ enclaves. Its DBF represents historical spellings and character encodings;
 use the complete shapefile set (`.shp`, `.shx`, `.dbf`, and `.prj`) together.
 Do not treat a modern name match as an equivalent historical boundary match.
 
-Version 1.1 corrects the labels of 481 polygon parts. The geometry is unchanged.
+Version 1.1 corrects the labels of 483 polygon parts. The geometry is unchanged.
 
 | Part | Label in 1.0 | Label in 1.1 | Evidence |
 |---|---|---|---|
@@ -162,8 +162,13 @@ Version 1.1 corrects the labels of 481 polygon parts. The geometry is unchanged.
 | Main island of Poelau Laoet | Marabahan | Poelaulaoet | Unit becomes 2,340 km²; printed area 2,320 |
 | Peleng and the Banggai islands | Loewoek | Banggai | Unit becomes 3,049 km²; printed area 3,164 |
 | Togian islands | Loewoek | Poso | Census Volume V places Oena-Oena under Poso |
+| District next to Buitenzorg | Tjiawi (in TASIKMALAJA) | Tjiawi (in BUITENZORG) | 357 km²; printed area 365 |
+| District next to Tasikmalaja | Tjiawi (in BUITENZORG) | Tjiawi (in TASIKMALAJA) | 277 km²; printed area 281 |
 
-Each part is listed in `corrections-boundaries-1.1.csv`.
+Each part is listed in `corrections-boundaries-1.1.csv`. After these corrections
+every unit borders another unit of its own regency or division, apart from islands
+and three units that are alone in theirs (Billiton, Adikarto, and Sibolga en
+Ommelanden).
 
 ## Boundary source
 
