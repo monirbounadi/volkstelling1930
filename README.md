@@ -18,7 +18,7 @@ The primary source is *Volkstelling 1930; Census of 1930 in Netherlands India*
   </picture>
 </p>
 
-<p align="center"><em>Boundaries traced from the</em> Grote Atlas van Nederlands Oost-Indië<em>; population and land area from the</em> Volkstelling 1930<em>.</em></p>
+<p align="center">Boundaries: <em>Grote Atlas van Nederlands Oost-Indië</em>. Population and area: <em>Volkstelling 1930</em>.</p>
 
 ## Citation
 
