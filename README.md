@@ -1,18 +1,15 @@
 ## Dutch East Indies Census and Administrative Boundaries, 1930
 
-This repository contains a harmonized, lowest-level administrative-unit
-dataset from the [1930 Dutch East Indies census](https://en.wikipedia.org/wiki/1930_Dutch_East_Indies_census)
-(*Volkstelling 1930*), linked to a historical boundary layer. It covers 691
-administrative units across the Netherlands East Indies.
+This repository contains a harmonized dataset from the
+[1930 Dutch East Indies census](https://en.wikipedia.org/wiki/1930_Dutch_East_Indies_census)
+(*Volkstelling 1930*) at its lowest administrative level, linked to a historical
+boundary layer. It covers 691 districts and subdivisions across the Netherlands
+East Indies, with population by category and sex, land area, density, town
+population, population in 1920, and farmland on Java.
 
-The primary source is *Volkstelling 1930; Census of 1930 in Netherlands India*,
-Table 1 (Batavia: Landsdrukkerij, 1933–1936). The original population tables
-are available through [Leiden University Libraries](https://digitalcollections.universiteitleiden.nl/view/item/1085284).
-
-Version 1.1 (December 16, 2026) adds land area, population density, town
-population, the population in 1920, and farmland on Java, all at the lowest
-administrative level. It also corrects several unit labels in the boundary
-layer; see [Version history](#version-history).
+The primary source is *Volkstelling 1930; Census of 1930 in Netherlands India*
+(Batavia: Landsdrukkerij, 1933–1936). The original tables are available through
+[Leiden University Libraries](https://digitalcollections.universiteitleiden.nl/view/item/1085284).
 
 <p align="center">
   <picture>
@@ -36,37 +33,77 @@ If you use this data, please cite:
 }
 ```
 
-## Data features
+## Files and variables
 
-- Covers 691 lowest-level administrative units.
-- Provides census population counts and a historical administrative hierarchy.
-- Includes the historical census categories for Native, European, Chinese, and
-  Other populations, by sex.
-- Gives land area, population density, and town population for all 691 units.
-- Gives the 1920 population for the 599 units that the census could compare
-  with 1930.
-- Gives irrigated rice fields and Native farmland for the districts of Java and
-  Madura, the only region where the census reports them.
-- Lists the population of all 171 towns and links each to its unit.
-- Includes a project-created historical boundary layer, manually digitized in
-  QGIS from georeferenced census maps in the *Grote Atlas van Nederlands
-  Oost-Indië*.
-- Includes an R script to recreate the Native population-density map.
+| File | Unit of observation | Observations |
+|---|---|---:|
+| `data/administrative_units.csv` | Lowest-level administrative unit | 691 |
+| `data/population_1920.csv` | Unit the census could compare with 1920 | 599 |
+| `data/java_farmland.csv` | District of Java and Madura | 431 |
+| `data/towns.csv` | Town | 171 |
+| `data/town_units.csv` | Town by unit | 178 |
+| `data/spatial/map1930.*` | Polygon part | 8,301 |
+
+`AREA_2` and `CODE_2` together identify a unit in every file except `towns.csv`.
+
+**`administrative_units.csv`**
+
+| Variable | Meaning |
+|---|---|
+| `AREA_2`, `CODE_2` | Unit identifier |
+| `NAME_2` | Unit name in the boundary layer |
+| `adm0`–`adm3` | Standardized hierarchy, from island group to lowest-level unit |
+| `islands`, `province`, `regency`, `district`, `residency`, `government`, `division`, `subdivision` | Hierarchy in the census's own terms; blank where a term was not used |
+| `nativemen`, `nativewomen`, `nativetotal` | Native population |
+| `eurmen`, `eurwomen`, `eurtotal` | Europeans and persons assimilated to them |
+| `chinesemen`, `chinesewomen`, `chinesetotal` | Chinese population |
+| `othermen`, `otherwomen`, `othertotal` | Other foreign Asiatics |
+| `totalmen`, `totalwomen`, `total` | All inhabitants |
+| `area_km2` | Land area, km² |
+| `density_per_km2` | Inhabitants per km² |
+| `town_total` | Inhabitants living in places the census counts as towns; 0 if none |
+
+**`population_1920.csv`**
+
+| Variable | Meaning |
+|---|---|
+| `nativemen1920` … `total1920` | Population in 1920, with the same 15 categories as above |
+
+**`java_farmland.csv`**
+
+| Variable | Meaning |
+|---|---|
+| `sawah_km2` | Irrigated rice fields, km² |
+| `farmland_km2` | All Native farmland, including rice fields, km² |
+
+**`towns.csv`** and **`town_units.csv`**
+
+| Variable | Meaning |
+|---|---|
+| `order`, `town` | Position in the census table, and name |
+| `kind` | Municipality, capital, or other town |
+| `section` | Region heading in the census table |
+| `nativemen` … `total` | Population by category and sex, as above |
+| `persons` | Inhabitants of the town who lived in the unit |
+
+See [`documentation/data-notes.md`](documentation/data-notes.md) for sources,
+coverage, and known limitations.
 
 ## Data construction
 
-The data combine transcriptions of Table 1 in the *Volkstelling 1930* volumes.
+The population counts are transcribed from Table 1 in the *Volkstelling 1930*
+volumes; the other variables come from the tables on density, growth, and towns.
 The Java and Madura component began with the `district_data.csv` file in the
 replication materials for Thomas B. Pepinsky, [“Colonial Migration and the
 Origins of Governance: Theory and Evidence From Java”](https://doi.org/10.1177/0010414015626442),
 *Comparative Political Studies* 49(9) (2016): 1201–1237). The Sumatra and
 remaining-island records are project transcriptions of the original census
-tables. This release harmonizes names, administrative hierarchy, and stable
-map identifiers across these components.
+tables. Names, administrative hierarchy, and map identifiers are harmonized
+across these components.
 
-Values are retained as printed, except for three cells corrected in version 1.1.
-Two original census rows are not arithmetically additive; see
-[`documentation/data-notes.md`](documentation/data-notes.md).
+Values are retained as printed, except for two misprints. Two census rows do not
+add up in the source itself. Both are described in the
+[data notes](documentation/data-notes.md).
 
 The atlas map sheets were georeferenced in QGIS and their historical
 administrative boundaries were manually digitized (on-screen traced). The
@@ -89,40 +126,15 @@ Key measurement notes:
 
 - Java and Madura use `province`–`regency`–`district`; Sumatra and the outer
   islands use `residency` or `government`–`division`–`subdivision`.
-- `nativetotal` is the Native-category population count used in the map.
-- `AREA_2` and `CODE_2` form the stable join key between the census file and
-  the boundary layer.
+- The map shows `nativetotal` divided by `area_km2`.
 - The population labels reproduce historical colonial census categories; they
   are not contemporary social classifications.
 
 ## Getting started
 
-Download the repository and use the following files:
-
-| File | Unit of observation | Observations |
-|---|---|---:|
-| `data/administrative_units.csv` | Lowest-level administrative unit | 691 |
-| `data/population_1920.csv` | Unit comparable between 1920 and 1930 | 599 |
-| `data/java_farmland.csv` | District of Java and Madura | 431 |
-| `data/towns.csv` | Town | 171 |
-| `data/town_units.csv` | Town by unit | 178 |
-| `data/spatial/map1930.*` | Polygon part | 8,301 |
-
-Variables added in version 1.1:
-
-| Variable | File | Meaning |
-|---|---|---|
-| `area_km2` | `administrative_units.csv` | Land area printed in the census, km² |
-| `density_per_km2` | `administrative_units.csv` | All inhabitants per km², as printed |
-| `town_total` | `administrative_units.csv` | Inhabitants living in places the census counts as towns; 0 if none |
-| `sawah_km2` | `java_farmland.csv` | Irrigated rice fields, km² |
-| `farmland_km2` | `java_farmland.csv` | All Native farmland, km² |
-| `*1920` | `population_1920.csv` | Population in 1920 by category and sex, within 1930 boundaries |
-
-All unit files join on `AREA_2` and `CODE_2`.
-
-The shapefile consists of its `.shp`, `.dbf`, `.shx`, and `.prj` companion
-files. Join it to `administrative_units.csv` with `AREA_2` and `CODE_2`.
+Download the repository and join the files on `AREA_2` and `CODE_2`. The
+shapefile consists of its `.shp`, `.dbf`, `.shx`, and `.prj` companion files; keep
+them together.
 
 ### Code examples
 
@@ -196,24 +208,10 @@ the public domain.
 
 ### Version 1.1
 
-December 16, 2026.
-
-- Added land area, density, and town population for all 691 units; the 1920
-  population for 599 units; farmland for Java and Madura; and a town file.
-- Corrected boundary labels. In version 1.0, West-Koetai and Oost-Koetai were
-  swapped, as were the two districts named Tjiawi on Java, and parts of
-  Poelaulaoet, Banggai, and Poso carried the label of another unit. Anyone who
-  joined version 1.0 to the boundary layer should update these units, along with
-  Marabahan and Loewoek. No geometry changed.
-- Corrected three population cells (Lamongan, Teloekbetoeng, Palembang).
-- Corrected `adm2` and `division` in Bengkoelen, the Lampongsche Districten,
-  and Djambi, which had no divisions but carried labels from other residencies.
-- Redrew the map from the printed land areas, with a version for phones.
-- Fixed the Stata example, which lost the capital letters in the join key.
-
-The [census corrections](documentation/corrections-census-1.1.csv) and
-[boundary corrections](documentation/corrections-boundaries-1.1.csv) are listed
-one by one.
+December 16, 2026. Adds land area, density, towns, the 1920 population, and
+farmland, and corrects errors in version 1.0, including unit labels in the
+boundary layer. Users of version 1.0 should read the
+[list of changes](documentation/changes-1.1.md).
 
 ### Version 1.0
 

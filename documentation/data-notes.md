@@ -62,13 +62,12 @@ Native and all-category totals therefore need not equal the sums of the reported
 male and female counts. Do not impose arithmetic equality on these two rows. All
 other rows add up across sex and across population categories.
 
-Version 1.1 corrects three cells:
+Two cells are misprints in the source and are corrected here:
 
-| Unit | Field | Version 1.0 | Version 1.1 | Reason |
+| Unit | Field | Printed | Corrected | Reason |
 |---|---|---:|---:|---|
-| Lamongan | `chinesemen` | 230 | 236 | Transcription error; the census prints 236 |
-| Teloekbetoeng | `eurwomen` | 394 | 294 | Misprint; 294 gives the printed unit and residency totals |
-| Palembang | `totalmen` | 58,612 | 56,812 | Misprint; 56,812 gives the printed unit and division totals |
+| Teloekbetoeng | `eurwomen` | 394 | 294 | Gives the printed unit and residency totals |
+| Palembang | `totalmen` | 58,612 | 56,812 | Gives the printed unit and division totals |
 
 The 691 units hold 60,716,457 inhabitants. The printed total for the Netherlands
 Indies is 60,727,233. The difference, 10,776, is the Pakoealaman in the town of
@@ -153,20 +152,7 @@ enclaves. Its DBF represents historical spellings and character encodings;
 use the complete shapefile set (`.shp`, `.shx`, `.dbf`, and `.prj`) together.
 Do not treat a modern name match as an equivalent historical boundary match.
 
-Version 1.1 corrects the labels of 483 polygon parts. The geometry is unchanged.
-
-| Part | Label in 1.0 | Label in 1.1 | Evidence |
-|---|---|---|---|
-| Inland Koetai | Oost-Koetai | West-Koetai | 44,195 km²; printed area 51,520 |
-| Coastal Koetai | West-Koetai | Oost-Koetai | 19,272 km²; printed area 17,760 |
-| Main island of Poelau Laoet | Marabahan | Poelaulaoet | Unit becomes 2,340 km²; printed area 2,320 |
-| Peleng and the Banggai islands | Loewoek | Banggai | Unit becomes 3,049 km²; printed area 3,164 |
-| Togian islands | Loewoek | Poso | Census Volume V places Oena-Oena under Poso |
-| District next to Buitenzorg | Tjiawi (in TASIKMALAJA) | Tjiawi (in BUITENZORG) | 357 km²; printed area 365 |
-| District next to Tasikmalaja | Tjiawi (in BUITENZORG) | Tjiawi (in TASIKMALAJA) | 277 km²; printed area 281 |
-
-Each part is listed in `corrections-boundaries-1.1.csv`. After these corrections
-every unit borders another unit of its own regency or division, apart from islands
+Every unit borders another unit of its own regency or division, apart from islands
 and three units that are alone in theirs (Billiton, Adikarto, and Sibolga en
 Ommelanden).
 
