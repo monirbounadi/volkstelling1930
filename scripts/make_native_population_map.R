@@ -99,9 +99,6 @@ legend_bar <- function(title_size, label_size, title_y, label_y) {
     annotate("text", x = .015, y = title_y, label = "Native inhabitants per km²", hjust = 0, family = font, fontface = "bold", size = title_size, colour = ink) +
     coord_cartesian(xlim = c(0, k), ylim = c(-1.1, 2.2), expand = FALSE, clip = "off") + bare
 }
-dot_key <- function(b, x, y, size, dot) { p <- project(x, y); list(
-  annotate("point", x = p[1], y = p[2], shape = 21, size = dot, stroke = .35, fill = "white", colour = ink),
-  annotate("text", x = p[1] + (b[3] - b[1]) * .011 * size / 3, y = p[2], label = "Unit too small to see, enlarged", hjust = 0, family = font, size = size, colour = ink)) }
 words <- function(label, size, colour = ink, face = "plain") ggplot() + annotate("text", x = 0, y = .5, label = label, hjust = 0, family = font, fontface = face, size = size, colour = colour) +
   coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), expand = FALSE, clip = "off") + bare
 rule <- ggplot() + annotate("segment", x = 0, xend = 1, y = .5, yend = .5, colour = "#c9ced0", linewidth = .35) + coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), expand = FALSE) + bare
@@ -137,7 +134,7 @@ Soerakarta 110.82 -7.57 111.35 -8.66 0.5 1
 Soerabaja 112.74 -7.25 113.1 -7.47 0 1")
 main <- archipelago(A, rim = .28, border = .09, dot = 2) +
   annotate("rect", xmin = J[1], ymin = J[2], xmax = J[3], ymax = J[4], fill = NA, colour = ink, linewidth = .4) +
-  names_on_map(islands, 3.15) + scale_bar(A, 94.33, -10.9, 500, 3.3) + dot_key(A, 130.3, -10.75, 3.3, 2)
+  names_on_map(islands, 3.15) + scale_bar(A, 94.33, -10.9, 500, 3.3)
 enlarged <- java_panel(J, .14, .42) + cities(places, 3.5, (J[3] - J[1]) * .006) + scale_bar(J, 104.965, -8.78, 100, 3.3)
 w <- 10; m <- .25; inner <- w - 2 * m; a <- height(A, inner); j <- height(J, inner); top <- .98; H <- top + a + .34 + j + .12
 page("assets/native-population-density-1930.png", w, H, 5400, list(
@@ -167,7 +164,7 @@ Semarang 110.42 -6.98 110.21 -6.5 0.5 1
 Jogjakarta 110.37 -7.80 110.28 -8.42 0.5 1
 Soerakarta 110.82 -7.57 111.35 -8.66 0.5 1
 Soerabaja 112.74 -7.25 113.08 -7.45 0 1"), 3.4, (P[[4]][3] - P[[4]][1]) * .012) + scale_bar(P[[4]], 112.45, -8.78, 100, 3.2, gap = .038)
-w <- 4.2; m <- .13; inner <- w - 2 * m; h <- vapply(P, height, 0, width = inner); head <- 1.36; gap <- .42; H <- head + sum(h) + 4 * gap + .3
+w <- 4.2; m <- .13; inner <- w - 2 * m; h <- vapply(P, height, 0, width = inner); head <- 1.36; gap <- .42; H <- head + sum(h) + 4 * gap + .08
 items <- list(list(words(title, 5.5, face = "bold"), m, H - .42, w, H - .1), list(words(subtitle, 3.45, mute), m, H - .66, w, H - .44),
   list(legend_bar(3.5, 3.2, 1.75, -.62), m, H - 1.42, w - m, H - .74))
 heads <- c("Sumatra, Borneo and Java", "Celebes, the Moluccas and New Guinea", "West and Central Java", "East Java and Madura"); y <- H - head
@@ -175,6 +172,4 @@ for (i in 1:4) {
   items <- c(items, list(list(rule, m, y - .1, w - m, y - .06), list(words(heads[i], 4, face = "bold"), m, y - gap, w - m, y - .12), list(list(west, east, java_west, java_east)[[i]], m, y - gap - h[i], w - m, y - gap)))
   y <- y - gap - h[i]
 }
-items <- c(items, list(list(ggplot() + annotate("point", x = .02, y = .5, shape = 21, size = 1.9, stroke = .35, fill = "white", colour = ink) +
-  annotate("text", x = .05, y = .5, label = "Unit too small to see, enlarged", hjust = 0, family = font, size = 3.2, colour = ink) + coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), expand = FALSE, clip = "off") + bare, m, .06, w - m, .26)))
 page("assets/native-population-density-1930-phone.png", w, H, 2100, items)
