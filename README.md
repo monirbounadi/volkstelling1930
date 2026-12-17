@@ -190,7 +190,8 @@ merge m:1 AREA_2 CODE_2 using `census', keep(master match) nogen
 </details>
 
 Run `scripts/make_native_population_map.R` from the repository root to recreate
-both versions of the map. Required packages: `sf`, `dplyr`, `ggplot2`,
+the map. It saves two images: a wide one for computer screens and a tall one for
+phones. Required packages: `sf`, `dplyr`, `ggplot2`,
 `patchwork`, `ragg`, and `systemfonts`.
 
 ## License
