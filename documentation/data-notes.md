@@ -27,7 +27,7 @@ in separate columns:
 Bengkoelen, the Lampongsche Districten, and Djambi had no divisions in 1930. For
 their 20 units `division` is blank and `adm2` repeats the residency.
 
-In 56 units the name in `adm3` is not spelled exactly as in the census column. In 22
+In 51 units the name in `adm3` is not spelled exactly as in the census column. In 22
 of them the region is added, since names such as Tandjoeng occur twice. The others
 write out an abbreviation (Babar-eil becomes Babar-eilanden) or differ by a letter or
 two.

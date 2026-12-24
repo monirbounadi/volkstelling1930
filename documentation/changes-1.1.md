@@ -41,6 +41,19 @@ units carried division labels from other residencies. `division` is now blank fo
 them and `adm2` repeats the residency. All changed cells are listed in
 [`corrections-census-1.1.csv`](corrections-census-1.1.csv).
 
+## Corrected names
+
+Added December 24, 2026. These five names are now spelled as in the census. `AREA_2`
+and `CODE_2` are the same as before, so joins on them are not affected.
+
+| 1.0 | 1.1 | Where |
+|---|---|---|
+| Bengel | Rengel | `district` |
+| Mkale-Rantepao | Makale-Rantepao | `subdivision` |
+| Labochanbatoe | Laboehanbatoe | `subdivision` |
+| Serbendjadi | Serbeudjadi | `NAME_2` and `adm3`, all files and the boundary layer |
+| Soemadang | Soemedang | `NAME_2` and `adm3`, all files and the boundary layer |
+
 ## Other
 
 - The map is redrawn from the printed land areas, with a version for phones.
