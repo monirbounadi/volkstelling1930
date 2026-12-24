@@ -2,65 +2,54 @@
 
 ## Unit of observation
 
-Each row of `data/administrative_units.csv` is a lowest-level administrative
-unit (`adm3`) in the 1930 census reconstruction. The file has 691 units:
+Each row of `data/administrative_units.csv` is one unit at the lowest level of the
+1930 census (`adm3`). There are 691 of them:
 
 - 431 in Java and Madura;
 - 119 in Sumatra; and
 - 141 in Borneo, Celebes, the Lesser Sunda Islands, and the Moluccas.
 
-These are the units for which a census population record was matched to the
-historical administrative geography. They are not modern Indonesian
-administrative units.
+These are the census units that could be matched to the historical map. They are not
+modern Indonesian districts.
 
 ## Geographic hierarchy
 
-`adm0`–`adm3` standardize the historical hierarchy across regions, whose
-colonial administrative terms differed. The original source fields (`islands`,
-`province`, `residency`, `government`, `regency`, `division`, `district`, and
-`subdivision`) are retained for auditability.
+The names of the levels differed between regions. `adm1`, `adm2`, and `adm3` put them
+on one scale, and `adm0` is the broad census region. The census's own terms are kept
+in separate columns:
 
-| Field | Historical level | Typical source term | Distinct units |
-|---|---|---|---:|
-| `adm0` | Broad census region | Island or island group | 3 |
-| `adm1` | First level | Province, residency, or government | 22 |
-| `adm2` | Second level | Regency or division | 150 |
-| `adm3` | Lowest level | District or subdivision | 691 |
-
-For example, Java and Madura records commonly follow province–regency–district
-hierarchies. In other regions, the equivalent levels may be recorded as
-residency or government, division, and subdivision. These are historical
-administrative designations, not a uniform modern Indonesian hierarchy.
-
-Bengkoelen, the Lampongsche Districten, and Djambi had no divisions in 1930. For
-their 20 units `division` is blank and `adm2` repeats the residency.
-
-| Census region | First level | Second level | Lowest level |
+| `adm0` | `adm1` | `adm2` | `adm3` |
 |---|---|---|---|
 | Java and Madura | `province` | `regency` | `district` |
 | Sumatra | `residency` or `government` | `division` | `subdivision` |
 | Borneo, Celebes, Lesser Sunda Islands, and Moluccas | `residency` or `government` | `division` | `subdivision` |
 
+Bengkoelen, the Lampongsche Districten, and Djambi had no divisions in 1930. For
+their 20 units `division` is blank and `adm2` repeats the residency.
+
+In 56 units the name in `adm3` is not spelled exactly as in the census column. In 22
+of them the region is added, since names such as Tandjoeng occur twice. The others
+write out an abbreviation (Babar-eil becomes Babar-eilanden) or differ by a letter or
+two.
+
 ## Population categories
 
-`nativemen`, `nativewomen`, and `nativetotal` reproduce the source census's
-historical population category. The labels `European`, `Chinese`, and `Other`
-are likewise retained in the field names (`eur*`, `chinese*`, and `other*`) to
-make the transcription auditable. They describe colonial administrative
-classifications, not present-day identities or analytically neutral groups.
+The census divides the population into Natives (`native*`), Europeans and
+persons assimilated to them (`eur*`), Chinese (`chinese*`), and other foreign
+Asiatics (`other*`). These are the categories
+of the colonial administration, not present-day identities. The names are kept so
+that the numbers can be compared with the printed tables.
 
-The `total` fields are the corresponding all-category totals. A small number
-of source-cell corrections and historical-name normalizations were made in the
-original construction workflow.
+`totalmen`, `totalwomen`, and `total` cover all four. A few cells were corrected and
+some place names respelled when the file was first put together.
 
 ## Source totals and estimates
 
-`total` preserves the all-category total printed in the census table. For
-Hollandia and Zuid-Nieuw-Guinee, the census footnote states that Native totals
-include persons in areas for which only a rough estimate was possible. Their
-Native and all-category totals therefore need not equal the sums of the reported
-male and female counts. Do not impose arithmetic equality on these two rows. All
-other rows add up across sex and across population categories.
+`total` is the total printed in the census. For Hollandia and Zuid-Nieuw-Guinee, a
+footnote in the census says that the Native totals include people in areas where only
+a rough estimate was possible. Men and women therefore do not sum to the total in
+these two rows. Leave them as they are. All other rows add up, both across
+sex and across categories.
 
 Two cells are misprints in the source and are corrected here:
 
@@ -140,17 +129,12 @@ blank because the source gives a footnote instead of a figure.
 
 ## Spatial data and matching
 
-The WGS 84 shapefile in `data/spatial/` is the project-created historical
-administrative boundary layer. `AREA_2` and `CODE_2` together form the stable
-join identifier; `NAME_2` is retained as an auditable historical label. The
-name field has a small number of historical spelling/encoding variants, so the
-supplied R script intentionally joins on the two identifiers rather than
-on the label.
+The shapefile in `data/spatial/` is in WGS 84. Join it on `AREA_2` and `CODE_2`
+together, as the R script does, and not on `NAME_2`. Some names have old spellings or
+different character encodings.
 
-The source spatial layer contains multipart geometry and administrative
-enclaves. Its DBF represents historical spellings and character encodings;
-use the complete shapefile set (`.shp`, `.shx`, `.dbf`, and `.prj`) together.
-Do not treat a modern name match as an equivalent historical boundary match.
+A unit can consist of several polygons, and some units are enclaves. A modern district
+with the same name does not necessarily have the same boundaries.
 
 Every unit borders another unit of its own regency or division, apart from islands
 and three units that are alone in theirs (Billiton, Adikarto, and Sibolga en
@@ -158,16 +142,12 @@ Ommelanden).
 
 ## Boundary source
 
-The atlas map sheets were georeferenced in QGIS, then their historical
-administrative boundaries were manually digitized (on-screen traced). The
-source maps are in *Grote Atlas van Nederlands Oost-Indië* (2003), pages 70,
-211–212, 343, 372, and 373. The GADM 4.0 Indonesia level-0 shapefile,
-downloaded on 30 March 2022, was used as base geometry. The source-image copies
-in the project carry National Archives of the Netherlands identifiers beginning
-`NL-HaNA_GANOI`.
+The map sheets were georeferenced in QGIS and the boundaries traced by hand on screen.
+They come from *Grote Atlas van Nederlands Oost-Indië* (2003), pages 70, 211–212, 343,
+372, and 373. The scans have National Archives of the Netherlands identifiers that
+begin with `NL-HaNA_GANOI`. The base is the GADM 4.0 shapefile of Indonesia at level 0,
+downloaded on 30 March 2022.
 
-The resulting spatial files remain subject to the GADM licence and are not
-covered by the repository's CC0 dedication.
-
-No unmodified GADM base file is included. Its official archived download page
-is linked in `data/spatial/GADM_BASE.md`.
+Because of that base, the GADM licence applies to the boundary files, and the CC0
+dedication does not. The original GADM file is not included. See
+`data/spatial/GADM_BASE.md` for the download page.
