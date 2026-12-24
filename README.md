@@ -1,15 +1,9 @@
 ## Dutch East Indies Census and Administrative Boundaries, 1930
 
-This repository contains a harmonized dataset from the
-[1930 Dutch East Indies census](https://en.wikipedia.org/wiki/1930_Dutch_East_Indies_census)
-(*Volkstelling 1930*) at its lowest administrative level, linked to a historical
-boundary layer. It covers 691 districts and subdivisions across the Netherlands
-East Indies, with population by category and sex, land area, density, town
-population, population in 1920, and farmland on Java.
-
-The primary source is *Volkstelling 1930; Census of 1930 in Netherlands India*
-(Batavia: Landsdrukkerij, 1933–1936). The original tables are available through
-[Leiden University Libraries](https://digitalcollections.universiteitleiden.nl/view/item/1085284).
+[*Volkstelling 1930*](https://en.wikipedia.org/wiki/1930_Dutch_East_Indies_census)
+for 691 districts and subdivisions, with a shapefile of their boundaries.
+Population by category and sex, land area, density, and town population for all
+units. 1920 population for 599 of them. Farmland for Java and Madura only.
 
 <p align="center">
   <picture>
@@ -86,55 +80,53 @@ If you use this data, please cite:
 | `nativemen` … `total` | Population by category and sex, as above |
 | `persons` | Inhabitants of the town who lived in the unit |
 
-See [`documentation/data-notes.md`](documentation/data-notes.md) for sources,
-coverage, and known limitations.
+## Sources
 
-## Data construction
+- **Population:** *Volkstelling 1930; Census of 1930 in Netherlands India* (Batavia:
+  Landsdrukkerij, 1933–1936), Table 1, [online in Leiden](https://digitalcollections.universiteitleiden.nl/view/item/1085284).
+  Java and Madura started from `district_data.csv` in the replication files for
+  Thomas B. Pepinsky, [“Colonial Migration and the Origins of Governance: Theory and
+  Evidence From Java”](https://doi.org/10.1177/0010414015626442), *Comparative
+  Political Studies* 49(9) (2016): 1201–1237. The other islands were transcribed
+  from the census.
+- **Area, density, 1920 population, towns, farmland:** other tables in the same volumes.
+- **Boundaries:** traced by hand in QGIS from georeferenced sheets of *Grote Atlas van Nederlands Oost-Indië*
+  (2003), pp. 70, 211–212, 343, 372, and 373
+  ([National Archives of the Netherlands](https://www.nationaalarchief.nl/onderzoeken/archief/2.14.97)),
+  on top of GADM 4.0, Indonesia level 0 (downloaded 30 March 2022).
 
-The population counts are transcribed from Table 1 in the *Volkstelling 1930*
-volumes; the other variables come from the tables on density, growth, and towns.
-The Java and Madura component began with the `district_data.csv` file in the
-replication materials for Thomas B. Pepinsky, [“Colonial Migration and the
-Origins of Governance: Theory and Evidence From Java”](https://doi.org/10.1177/0010414015626442),
-*Comparative Political Studies* 49(9) (2016): 1201–1237). The Sumatra and
-remaining-island records are project transcriptions of the original census
-tables. Names, administrative hierarchy, and map identifiers are harmonized
-across these components.
+## Known problems
 
-Values are retained as printed, except for two misprints. Two census rows do not
-add up in the source itself. Both are described in the
-[data notes](documentation/data-notes.md).
+- Two misprints in the census are corrected: Teloekbetoeng and Palembang.
+- Hollandia and Zuid-Nieuw-Guinee do not add up in the census, which only had rough
+  estimates for parts of both. They are left as printed.
+- The census does not print 1920 counts for these units, only 1930 as a percentage of
+  1920. The counts are worked out from that. The largest can be off by about ten people.
+- The Pakoealaman in Jogjakarta (10,776 people) is missing. It has no polygon.
+- Use `area_km2`, not the area of the polygons. For 16 units, mostly small islands
+  and towns, the two differ by a factor of more than 1.5.
 
-The atlas map sheets were georeferenced in QGIS and their historical
-administrative boundaries were manually digitized (on-screen traced). The
-source maps are in *Grote Atlas van Nederlands Oost-Indië* (2003), pp. 70,
-211–212, 343, 372, and 373. The GADM 4.0 Indonesia level-0 shapefile was used
-as base geometry (downloaded 30 March 2022). The atlas is available through
-the [National Archives of the Netherlands](https://www.nationaalarchief.nl/onderzoeken/archief/2.14.97).
+More in the [data notes](documentation/data-notes.md).
 
-Key measurement notes:
+## Levels and categories
 
-- `adm0`–`adm3` provide a standardized historical hierarchy. Colonial terms
-  varied by region, so the original fields are retained alongside it.
+Java and Madura: province, regency, district. Other islands: residency or
+government, division, subdivision.
 
-  | Field | Meaning | Distinct units |
-  |---|---|---:|
-  | `adm0` | Broad island or census-region grouping | 3 |
-  | `adm1` | Province, residency, or government | 22 |
-  | `adm2` | Regency or division | 150 |
-  | `adm3` | Lowest-level census unit: district or subdivision | 691 |
+| Field | Meaning | Distinct units |
+|---|---|---:|
+| `adm0` | Broad island or census-region grouping | 3 |
+| `adm1` | Province, residency, or government | 22 |
+| `adm2` | Regency or division | 150 |
+| `adm3` | Lowest-level census unit: district or subdivision | 691 |
 
-- Java and Madura use `province`–`regency`–`district`; Sumatra and the outer
-  islands use `residency` or `government`–`division`–`subdivision`.
-- The map shows `nativetotal` divided by `area_km2`.
-- The population labels reproduce historical colonial census categories; they
-  are not contemporary social classifications.
+Native, European, Chinese, and Other are the categories of the colonial census. The
+map is `nativetotal` divided by `area_km2`.
 
 ## Getting started
 
-Download the repository and join the files on `AREA_2` and `CODE_2`. The
-shapefile consists of its `.shp`, `.dbf`, `.shx`, and `.prj` companion files; keep
-them together.
+Join on `AREA_2` and `CODE_2`. Keep the `.shp`, `.shx`, `.dbf`, and `.prj` files in
+the same folder.
 
 ### Code examples
 
@@ -189,30 +181,26 @@ merge m:1 AREA_2 CODE_2 using `census', keep(master match) nogen
 
 </details>
 
-Run `scripts/make_native_population_map.R` from the repository root to recreate
-the map. It saves two images: a wide one for computer screens and a tall one for
-phones. Required packages: `sf`, `dplyr`, `ggplot2`,
-`patchwork`, `ragg`, and `systemfonts`.
+To redraw the map, run `scripts/make_native_population_map.R` from the repository
+root. It needs `sf`, `dplyr`, `ggplot2`, `patchwork`, `ragg`, and `systemfonts`.
 
 ## License
 
-The tabular compilation, documentation, and code are released under [CC0 1.0](LICENSE).
-Scientific citation is appreciated. The historical boundary layer is derived
-from GADM base geometry and is excluded from the CC0 dedication. No unmodified
-GADM data are included; consult the GADM terms before redistributing the
-boundary layer. The base layer is available from GADM's [archived version 4.0
-country page](https://gadm.org/download_country40.html). Neighbouring countries
-in the map (`data/spatial/neighbours.geojson`) come from Natural Earth and are in
-the public domain.
+Tables, documentation, and code: [CC0 1.0](LICENSE). Please cite anyway.
+
+Boundary layer: not CC0, since it builds on GADM. Check their terms before you
+redistribute it. The original GADM file is not included
+([download version 4.0](https://gadm.org/download_country40.html)).
+
+`data/spatial/neighbours.geojson`: Natural Earth, public domain.
 
 ## Version history
 
 ### Version 1.1
 
-December 16, 2026. Adds land area, density, towns, the 1920 population, and
-farmland, and corrects errors in version 1.0, including unit labels in the
-boundary layer. Users of version 1.0 should read the
-[list of changes](documentation/changes-1.1.md).
+December 16, 2026. New: land area, density, towns, 1920 population, farmland. Wrong
+labels in the boundary layer and a few wrong census cells are corrected. If you used
+1.0, read the [list of changes](documentation/changes-1.1.md).
 
 ### Version 1.0
 
